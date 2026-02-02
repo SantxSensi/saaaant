@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX SENSI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#5a0000,#000 70%);
+  color:#fff;
+}
+
+.hidden{display:none}
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  width:92%;
+  max-width:420px;
+  background:rgba(0,0,0,.55);
+  border:2px solid #ff0000;
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 0 35px rgba(255,0,0,.6);
+}
+
+.logo{
+  text-align:center;
+  font-size:42px;
+  font-weight:800;
+  color:#ff2a2a;
+  text-shadow:0 0 25px rgba(255,0,0,.9);
+  animation:pulse 2.5s infinite alternate;
+}
+
+@keyframes pulse{
+  from{opacity:.8}
+  to{opacity:1}
+}
+
+.sub{
+  text-align:center;
+  font-size:13px;
+  letter-spacing:4px;
+  margin-bottom:25px;
+  color:#ff8a8a;
+}
+
+input, select, button{
+  width:100%;
+  padding:16px;
+  margin-top:14px;
+  border-radius:18px;
+  border:2px solid #ff0000;
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:16px;
+}
+
+button{
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff0000,#7a0000);
+  box-shadow:0 0 20px rgba(255,0,0,.7);
+}
+
+button:hover{transform:scale(1.03)}
+
+.menu{
+  display:grid;
+  gap:15px;
+}
+
+.menu button{
+  font-size:15px;
+}
+
+.loading{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  letter-spacing:2px;
+  color:#ff3b3b;
+}
+
+.result{
+  margin-top:15px;
+  background:#0c0c0c;
+  padding:15px;
+  border-radius:15px;
+  border:1px solid red;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+  <div class="card">
+    <div class="logo">SANTX SENSI 🩸</div>
+    <div class="sub">AIM PRECISION</div>
+
+    <input id="senha" type="password" placeholder="Digite a senha">
+    <button onclick="login()">ACESSAR SISTEMA</button>
+    <p id="msg" style="margin-top:10px;color:#ff5a5a;text-align:center"></p>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="panel" class="center hidden">
+  <div class="card">
+    <div class="menu">
+      <button onclick="start('sant')">Sensi Recomendada pelo Sant</button>
+      <button onclick="start('smart')">Gerador Inteligente de Sensi</button>
+      <button onclick="start('aim')">AIM ASSIST PRO (Armas)</button>
+      <button onclick="start('fps')">FPS / AIM / SENSI</button>
+    </div>
+
+    <div id="step" class="hidden"></div>
+    <div id="output"></div>
+  </div>
+</div>
+
+<div id="loading" class="loading hidden">CALIBRANDO...</div>
+
+<script>
+const PASSWORD="Santx10";
+
+function rand(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function login(){
+  if(senha.value===PASSWORD){
+    loginDiv.style.display="none";
+    panel.classList.remove("hidden");
+  }else{
+    msg.innerText="Senha incorreta";
+  }
+}
+
+const loginDiv=document.getElementById("login");
+
+function start(type){
+  document.getElementById("output").innerHTML="";
+  document.getElementById("step").classList.remove("hidden");
+  document.getElementById("step").innerHTML=`
+    <select id="device">
+      <option disabled selected>Escolha o dispositivo</option>
+      <option>iPhone 8 Plus</option>
+      <option>iPhone X / XR</option>
+      <option>iPhone 11 / 12</option>
+      <option>iPhone 13 / 14</option>
+      <option>iPhone 15 / 16 / 17 Pro Max</option>
+      <option>Samsung</option>
+      <option>Xiaomi / Poco</option>
+      <option>Motorola</option>
+      <option>Asus ROG</option>
+    </select>
+
+    <select id="pref">
+      <option disabled selected>Sensibilidade desejada</option>
+      <option>Baixa</option>
+      <option>Média</option>
+      <option>Alta</option>
+    </select>
+
+    <button onclick="generate('${type}')">GERAR</button>
+  `;
+}
+
+function generate(type){
+  loading.classList.remove("hidden");
+
+  setTimeout(()=>{
+    loading.classList.add("hidden");
+
+    const base = pref.value==="Alta"?rand(175,198):pref.value==="Média"?rand(150,175):rand(120,150);
+
+    const resL = pref.value==="Alta"?rand(2500,3800):pref.value==="Média"?rand(1600,2500):rand(900,1600);
+    const resR = pref.value==="Alta"?rand(800,1200):pref.value==="Média"?rand(1200,2000):rand(2000,3000);
+
+    let armas = `
+    UMP: ${rand(160,190)}<br>
+    XM8: ${rand(150,180)}<br>
+    MP40: ${rand(170,200)}<br>
+    M1014: ${rand(140,170)}<br>
+    Desert: ${rand(130,160)}
+    `;
+
+    output.innerHTML=`
+    <div class="result">
+      📱 Dispositivo: ${device.value}<br>
+      🎯 Preferência: ${pref.value}<br><br>
+
+      🔥 Sensibilidade FF<br>
+      Geral: ${base}<br>
+      Red Dot: ${base-10}<br>
+      2x: ${base-20}<br>
+      4x: ${base-35}<br><br>
+
+      📐 Resolutioner<br>
+      Esquerda: ${resL}<br>
+      Direita: ${resR}<br><br>
+
+      🎯 AIM ASSIST PRO<br>
+      ${armas}
+    </div>
+    `;
+  },1200);
+}
+</script>
+
+</body>
+</html>
